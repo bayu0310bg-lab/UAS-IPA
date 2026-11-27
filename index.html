@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="id" translate="no" class="notranslate">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="google" content="notranslate">
+    <title>CBT Anti-Cheat - Sumatif Akhir Semester IPA</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            overscroll-behavior: none;
+        }
+        /* Izinkan seleksi teks hanya pada input login */
+        input, select {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+        /* Custom scrollbar lembut untuk area soal */
+        .exam-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .exam-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .exam-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        /* Floating camera mirror & drag behavior */
+        #floating-cam-wrapper {
+            touch-action: none;
+            will-change: transform, left, top;
+        }
+        .video-mirror {
+            transform: scaleX(-1);
+        }
+        @keyframes pulse-border {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+        }
+        .alarm-pulse {
+            animation: pulse-border 1s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased notranslate overflow-x-hidden">
+
+    <!-- ========================================================= -->
+    <!-- 1. HALAMAN LOGIN                                          -->
+    <!-- ========================================================= -->
+    <section id="screen-login" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
+        <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200/80">
+            <!-- Header Kartu Login -->
+            <div class="bg-blue-700 px-6 py-6 text-center text-white relative overflow-hidden">
+                <!-- Logo SMPN 38 Bandar Lampung (Tengah) -->
+                <div class="flex flex-col items-center justify-center mb-3">
+                    <div class="w-24 h-28 sm:w-28 sm:h-32 flex items-center justify-center drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]">
+                        <svg viewBox="0 0 200 230" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo SMPN 38 Bandar Lampung">
+                            <!-- Perisai Luar (Merah Marun) -->
+                            <path d="M100 5 L188 26 L188 112 C188 166 148 202 100 225 C52 202 12 166 12 112 L12 26 Z" fill="#5e121a"/>
+                            <!-- Bingkai Emas -->
+                            <path d="M100 12 L181 31 L181 111 C181 161 144 195 100 217 C56 195 19 161 19 111 L19 31 Z" fill="#d4a024"/>
+                            <!-- Latar Perisai Putih -->
+                            <path d="M100 17 L176 35 L176 110 C176 157 141 189 100 210 C59 189 24 157 24 110 L24 35 Z" fill="#ffffff"/>
+
+                            <!-- Bola Dunia (Bagian Bawah Siger) -->
+                            <g stroke="#1b7a68" stroke-width="1.6" fill="none">
+                                <path d="M58 68 C70 86 130 86 142 68" fill="#e6f7f3"/>
+                                <path d="M64 73 C82 81 118 81 136 73"/>
+                                <path d="M74 78 C88 83 112 83 126 78"/>
+                                <path d="M100 66 L100 83"/>
+                                <path d="M84 67 C82 74 86 80 91 82"/>
+                                <path d="M116 67 C118 74 114 80 109 82"/>
+                                <path d="M70 68 C69 73 74 78 81 80"/>
+                                <path d="M130 68 C131 73 126 78 119 80"/>
+                            </g>
+
+                            <!-- Siger Lampung -->
+                            <g>
+                                <path d="M40 65 C36 53 45 40 58 38 C53 45 56 50 63 49 C65 40 72 34 80 35 C79 41 83 43 87 38 C89 29 95 23 100 20 C105 23 111 29 113 38 C117 43 121 41 120 35 C128 34 135 40 137 49 C144 50 147 45 142 38 C155 40 164 53 160 65 C154 71 132 71 100 68 C68 71 46 71 40 65 Z"
+                                    fill="#ffea00" stroke="#b47b00" stroke-width="2" stroke-linejoin="round"/>
+                                <!-- Aksen Lengkung Merah pada Siger -->
+                                <path d="M48 61 C66 64 82 55 100 47 C118 55 134 64 152 61" fill="none" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+                                <!-- Lingkaran Ornamen Tengah Siger -->
+                                <circle cx="100" cy="56" r="8.5" fill="#ffea00" stroke="#b47b00" stroke-width="2"/>
+                                <circle cx="100" cy="56" r="5" fill="none" stroke="#d97706" stroke-width="1.2"/>
+                                <!-- Bintang Merah di Puncak Siger -->
+                                <polygon points="100,25 102,30 107,30 103,33 104.5,38 100,35 95.5,38 97,33 93,30 98,30" fill="#c62828"/>
+                            </g>
+
+                            <!-- Tiga Bintang Kuning -->
+                            <g fill="#facc15" stroke="#eab308" stroke-width="0.6">
+                                <polygon points="80,88 82,93 87,93 83,96 84.5,101 80,98 75.5,101 77,96 73,93 78,93"/>
+                                <polygon points="100,82 102,87 107,87 103,90 104.5,95 100,92 95.5,95 97,90 93,87 98,87"/>
+                                <polygon points="120,88 122,93 127,93 123,96 124.5,101 120,98 115.5,101 117,96 113,93 118,93"/>
+                            </g>
+
+                            <!-- Teks SMP NEGERI 38 -->
+                            <text x="100" y="114" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="900" fill="#111827" letter-spacing="0.3">SMP NEGERI 38</text>
+
+                            <!-- Buku Terbuka & Pensil -->
+                            <g stroke="#25637a" stroke-width="2" stroke-linejoin="round" fill="#ffffff">
+                                <!-- Halaman Kiri -->
+                                <path d="M100 148 C88 144 77 144 67 148 L62 124 C73 120 86 121 100 127 Z" fill="#e0f2fe"/>
+                                <path d="M100 148 C89 143 79 143 71 146 L68 122 C78 119 89 120 100 127 Z" fill="#ffffff"/>
+                                <!-- Halaman Kanan -->
+                                <path d="M100 148 C112 144 123 144 133 148 L138 124 C127 120 114 121 100 127 Z" fill="#e0f2fe"/>
+                                <path d="M100 148 C111 143 121 143 129 146 L132 122 C122 119 111 120 100 127 Z" fill="#ffffff"/>
+                                <!-- Pensil di Tengah -->
+                                <rect x="96" y="120" width="8" height="21" rx="1" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+                                <line x1="96" y1="124" x2="104" y2="124" stroke="#1e293b" stroke-width="1.4"/>
+                                <polygon points="96,141 104,141 100,148" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.4"/>
+                                <polygon points="99,145.5 101,145.5 100,148" fill="#1e293b"/>
+                            </g>
+
+                            <!-- Ornamen Perahu / Tapis Lampung -->
+                            <g>
+                                <!-- Ujung Kiri & Kanan -->
+                                <path d="M56 172 L46 144 L59 140 L63 151 L55 153 L53 147" fill="none" stroke="#a16207" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M144 172 L154 144 L141 140 L137 151 L145 153 L147 147" fill="none" stroke="#a16207" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- Badan Perahu Kuning -->
+                                <polygon points="54,158 146,158 139,174 61,174" fill="#fde047" stroke="#a16207" stroke-width="1.8" stroke-linejoin="round"/>
+                                <!-- Motif Segitiga Merah -->
+                                <g fill="#dc2626">
+                                    <polygon points="65,172 71,164 77,172"/>
+                                    <polygon points="80,172 86,164 92,172"/>
+                                    <polygon points="94,172 100,164 106,172"/>
+                                    <polygon points="108,172 114,164 120,172"/>
+                                    <polygon points="123,172 129,164 135,172"/>
+                                </g>
+                            </g>
+
+                            <!-- Teks BANDAR LAMPUNG -->
+                            <text x="100" y="187" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10.2" font-weight="900" fill="#111827" letter-spacing="0.2">BANDAR LAMPUNG</text>
+                        </svg>
+                    </div>
+                    <h2 class="mt-2 text-base sm:text-lg font-extrabold tracking-wide text-white uppercase drop-shadow-sm">
+                        SMPN 38 BANDAR LAMPUNG
+                    </h2>
+                </div>
+
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-blue-200">Sistem Ujian CBT Anti-Cheat</p>
+                <h1 class="text-lg sm:text-xl font-extrabold mt-0.5">SUMATIF AKHIR SEMESTER</h1>
+                <div class="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-800/70 text-xs font-medium text-blue-100">
+                    <span>Mapel: IPA</span>
+                    <span>&bull;</span>
+                    <span>Kelas 7 A–F</span>
+                </div>
+            </div>
+
+            <!-- Form Login -->
+            <form id="login-form" class="p-6 space-y-4" novalidate>
+                <div id="login-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium flex items-start gap-2">
+                    <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span id="login-error-text"></span>
+                </div>
+
+                <div>
+                    <label for="input-nama" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Nama Lengkap <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="input-nama" required autocomplete="off" placeholder="Masukkan nama lengkap sesuai absen"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none transition text-sm font-medium">
+                </div>
+
+                <div>
+                    <label for="input-kelas" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Kelas <span class="text-red-500">*</span>
+                    </label>
+                    <select id="input-kelas" required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none transition text-sm font-medium">
+                        <option value="" disabled selected>-- Pilih Kelas --</option>
+                        <option value="7 A">7 A</option>
+                        <option value="7 B">7 B</option>
+                        <option value="7 C">7 C</option>
+                        <option value="7 D">7 D</option>
+                        <option value="7 E">7 E</option>
+                        <option value="7 F">7 F</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="input-token" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Token Ujian <span class="text-red-500">*</span>
+                    </label>
+                    <input type="password" id="input-token" required autocomplete="off" inputmode="numeric" placeholder="Masukkan token ujian"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none transition text-sm font-mono tracking-widest">
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit"
+                        class="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2">
+                        <span>Lanjut ke Pemeriksaan Perangkat</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <p class="text-center text-xs text-slate-500 pt-1">
+                    Waktu Ujian: <strong class="text-slate-700">90 Menit</strong> &bull; Jumlah Soal: <strong class="text-slate-700" id="login-total-soal">40</strong> PG
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. HALAMAN PERSIAPAN (DEVICE CHECK)                       -->
+    <!-- ========================================================= -->
+    <section id="screen-prep" class="hidden min-h-screen flex items-center justify-center p-4 bg-slate-100">
+        <div class="w-full max-w-lg bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-900 text-white px-6 py-5 flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-bold">Pemeriksaan Perangkat & Aturan</h2>
+                    <p class="text-xs text-slate-300 mt-0.5">Peserta: <span id="prep-student-info" class="font-semibold text-white"></span></p>
+                </div>
+                <span class="px-2.5 py-1 text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30 rounded-lg">WAJIB</span>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <!-- Preview Kamera -->
+                <div class="relative bg-slate-900 rounded-2xl overflow-hidden aspect-video flex items-center justify-center border-2 border-slate-200">
+                    <video id="prep-video" autoplay playsinline muted class="w-full h-full object-cover video-mirror hidden"></video>
+                    <div id="prep-cam-placeholder" class="text-center p-6 text-slate-400">
+                        <svg class="w-12 h-12 mx-auto mb-2 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        <p class="text-sm font-medium">Menunggu izin akses Kamera & Mikrofon...</p>
+                    </div>
+                    <div id="prep-cam-badge" class="hidden absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-600/90 text-white text-xs font-bold flex items-center gap-1.5 shadow">
+                        <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                        Kamera & Mikrofon Aktif
+                    </div>
+                </div>
+
+                <!-- Status Error Izin -->
+                <div id="prep-error-box" class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm space-y-2">
+                    <p class="font-bold flex items-center gap-2">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                        Akses Kamera & Mikrofon Ditolak!
+                    </p>
+                    <p id="prep-error-msg" class="text-xs leading-relaxed">Anda wajib mengizinkan akses kamera dan mikrofon di browser agar dapat memulai ujian.</p>
+                    <button type="button" id="btn-retry-media" class="mt-1 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-lg transition">
+                        Coba Minta Izin Lagi
+                    </button>
+                </div>
+
+                <!-- Aturan Anti-Curang -->
+                <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-xs text-slate-700 space-y-1.5">
+                    <p class="font-bold text-blue-900 text-sm mb-1">Peraturan Ketat Ujian (Anti-Cheat):</p>
+                    <p>&bull; Mode <strong>Layar Penuh (Fullscreen)</strong> akan diaktifkan otomatis saat mulai.</p>
+                    <p>&bull; Dilarang berpindah tab, membuka aplikasi lain, atau keluar dari layar ujian.</p>
+                    <p>&bull; Keluar layar akan membunyikan <strong>Alarm Sirine</strong> dan dicatat sebagai pelanggaran.</p>
+                    <p>&bull; Maksimal <strong>3 kali peringatan</strong>. Pelanggaran ke-3 akan langsung <strong>Diskualifikasi (Curang)</strong>.</p>
+                    <p>&bull; Klik kanan, copy-paste, screenshot shortcut, dan terjemahan browser dinonaktifkan.</p>
+                </div>
+
+                <!-- Tombol Aksi -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button type="button" id="btn-back-login" class="sm:w-1/3 py-3 px-4 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+                        Kembali
+                    </button>
+                    <button type="button" id="btn-start-exam" disabled
+                        class="sm:w-2/3 py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>Mulai Ujian Sekarang</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. HALAMAN UJIAN (MOBILE-FRIENDLY + STICKY FOOTER)        -->
+    <!-- ========================================================= -->
+    <section id="screen-exam" class="hidden h-[100dvh] flex flex-col bg-slate-100 overflow-hidden notranslate">
+        <!-- HEADER UJIAN -->
+        <header class="shrink-0 bg-white border-b border-slate-200 shadow-sm z-30">
+            <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+                <!-- Kiri: Info Singkat -->
+                <div class="min-w-0">
+                    <h1 class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">SAS IPA KELAS 7</h1>
+                    <p id="exam-header-student" class="text-[11px] sm:text-xs text-slate-500 truncate"></p>
+                </div>
+
+                <!-- Tengah: Timer 90 Menit -->
+                <div id="timer-badge" class="shrink-0 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-slate-900 text-white font-mono text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm">
+                    <svg class="w-4 h-4 text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span id="timer-display">01:30:00</span>
+                </div>
+
+                <!-- Kanan: Tombol Daftar Soal (Popup Modal) -->
+                <button type="button" id="btn-open-qlist"
+                    class="shrink-0 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                    <span>Daftar Soal</span>
+                </button>
+            </div>
+
+            <!-- Bar Indikator Status (Terjawab, Belum, Sisa Peringatan) -->
+            <div class="bg-slate-50 border-t border-slate-200/80 px-3 sm:px-5 py-1.5">
+                <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-semibold">
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center gap-1 text-emerald-700">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            Terjawab: <strong id="stat-answered">0</strong>
+                        </span>
+                        <span class="inline-flex items-center gap-1 text-slate-600">
+                            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                            Belum: <strong id="stat-unanswered">40</strong>
+                        </span>
+                    </div>
+                    <div id="warning-indicator" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                        Sisa Peringatan: <strong id="stat-warnings-left">3</strong>/3
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- AREA KONTEN SOAL (SCROLLABLE TERPISAH) -->
+        <main id="exam-scroll-area" class="flex-1 overflow-y-auto exam-scroll p-3 sm:p-6 pb-24">
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-7">
+                    <!-- Badge Nomor Soal -->
+                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-600 text-white text-xs sm:text-sm font-bold">
+                            Soal Nomor <span id="q-number-badge">1</span>
+                        </span>
+                        <span id="q-status-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">
+                            Belum dijawab
+                        </span>
+                    </div>
+
+                    <!-- Teks Pertanyaan -->
+                    <div id="q-text" translate="no" class="text-slate-800 text-base sm:text-lg font-medium leading-relaxed mb-6 notranslate">
+                        <!-- Diisi via JS -->
+                    </div>
+
+                    <!-- Daftar Pilihan Ganda (A, B, C, D) -->
+                    <div id="q-options" translate="no" class="space-y-3 notranslate">
+                        <!-- Diisi via JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- STICKY FOOTER NAVIGASI BAWAH -->
+        <footer class="shrink-0 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] z-30">
+            <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+                <button type="button" id="btn-prev"
+                    class="px-3.5 sm:px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                    <span>Sebelumnya</span>
+                </button>
+
+                <button type="button" id="btn-finish-trigger"
+                    class="px-3.5 sm:px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span>Selesai</span>
+                </button>
+
+                <button type="button" id="btn-next"
+                    class="px-3.5 sm:px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition">
+                    <span>Selanjutnya</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </footer>
+
+        <!-- FLOATING CAMERA (DRAGGABLE MOUSE & TOUCH DENGAN BATAS LAYAR) -->
+        <div id="floating-cam-wrapper"
+            class="fixed bottom-20 right-3 z-40 w-28 sm:w-36 rounded-2xl overflow-hidden shadow-2xl border-2 border-white bg-slate-900 cursor-grab active:cursor-grabbing select-none">
+            <div class="relative aspect-[4/3] w-full bg-slate-900">
+                <video id="exam-video" autoplay playsinline muted class="w-full h-full object-cover video-mirror pointer-events-none"></video>
+                <div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/60 text-white text-[9px] font-bold flex items-center gap-1 pointer-events-none">
+                    <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
+                    LIVE
+                </div>
+                <div class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/50 text-white/90 text-[8px] font-medium pointer-events-none">
+                    Geser
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. HALAMAN HASIL UJIAN                                    -->
+    <!-- ========================================================= -->
+    <section id="screen-result" class="hidden min-h-screen flex items-center justify-center p-4 bg-slate-100">
+        <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+            <div id="result-header-bg" class="px-6 py-7 text-center text-white bg-emerald-600">
+                <div id="result-icon-wrap" class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/20 mb-3">
+                    <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <h2 id="result-title" class="text-xl font-extrabold">Ujian Selesai!</h2>
+                <p id="result-status-text" class="text-sm text-white/90 mt-1 font-medium">Status: Selesai</p>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <!-- Indikator Pengiriman Data ke Google Sheets -->
+                <div id="sync-status-box" class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-sm font-semibold flex items-center justify-center gap-2.5">
+                    <svg id="sync-spinner" class="w-5 h-5 animate-spin text-blue-600" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                    <span id="sync-status-text">Mengirim data...</span>
+                </div>
+
+                <!-- Skor Akhir -->
+                <div class="text-center py-4 bg-slate-50 rounded-2xl border border-slate-200">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Nilai Akhir (Maks. 100)</p>
+                    <p id="result-score" class="text-5xl font-extrabold text-slate-900 mt-1">0</p>
+                </div>
+
+                <!-- Ringkasan Data Siswa -->
+                <div class="space-y-2.5 text-sm">
+                    <div class="flex justify-between py-2 border-b border-slate-100">
+                        <span class="text-slate-500">Nama Peserta</span>
+                        <span id="res-nama" class="font-bold text-slate-800 text-right"></span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-slate-100">
+                        <span class="text-slate-500">Kelas</span>
+                        <span id="res-kelas" class="font-bold text-slate-800"></span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-slate-100">
+                        <span class="text-slate-500">Soal Terjawab</span>
+                        <span id="res-answered" class="font-bold text-slate-800"></span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-slate-100">
+                        <span class="text-slate-500">Jawaban Benar</span>
+                        <span id="res-correct" class="font-bold text-emerald-600"></span>
+                    </div>
+                    <div class="flex justify-between py-2">
+                        <span class="text-slate-500">Pelanggaran Keluar Layar</span>
+                        <span id="res-warnings" class="font-bold text-slate-800"></span>
+                    </div>
+                </div>
+
+                <button type="button" id="btn-retry-sync" class="hidden w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+                    Kirim Ulang Data ke Server
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: DAFTAR SOAL (POPUP DROPDOWN MODAL)               -->
+    <!-- ========================================================= -->
+    <div id="modal-qlist" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div>
+                    <h3 class="font-extrabold text-slate-800 text-base">Daftar Nomor Soal</h3>
+                    <p class="text-xs text-slate-500">Ketuk nomor untuk berpindah soal</p>
+                </div>
+                <button type="button" id="btn-close-qlist" class="p-2 rounded-lg hover:bg-slate-200 text-slate-600 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Legenda Warna -->
+            <div class="px-5 py-2.5 bg-white border-b border-slate-100 flex items-center justify-around text-xs font-semibold text-slate-600">
+                <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-white border border-slate-400"></span> Belum</span>
+                <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-blue-600"></span> Aktif</span>
+                <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500"></span> Dijawab</span>
+            </div>
+
+            <!-- Grid Nomor Soal -->
+            <div id="qlist-grid" class="p-5 overflow-y-auto grid grid-cols-5 sm:grid-cols-6 gap-2.5">
+                <!-- Diisi via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: KONFIRMASI SELESAI UJIAN                         -->
+    <!-- ========================================================= -->
+    <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-white rounded-2xl shadow-2xl overflow-hidden p-6 text-center space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Kumpulkan Ujian?</h3>
+                <p class="text-xs text-slate-500 mt-1">Pastikan Anda telah memeriksa kembali jawaban Anda sebelum mengumpulkan.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                <div>
+                    <p class="text-xs text-slate-500 font-medium">Sudah Dijawab</p>
+                    <p id="confirm-answered" class="text-2xl font-extrabold text-emerald-600">0</p>
+                </div>
+                <div class="border-l border-slate-200">
+                    <p class="text-xs text-slate-500 font-medium">Belum Dijawab</p>
+                    <p id="confirm-unanswered" class="text-2xl font-extrabold text-amber-600">40</p>
+                </div>
+            </div>
+
+            <div class="flex gap-3 pt-1">
+                <button type="button" id="btn-cancel-finish" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+                    Periksa Lagi
+                </button>
+                <button type="button" id="btn-confirm-finish" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+                    Ya, Kumpulkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 3: PERINGATAN ANTI-CURANG (KELUAR LAYAR)            -->
+    <!-- ========================================================= -->
+    <div id="modal-warning" class="hidden fixed inset-0 z-[60] bg-red-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-white rounded-2xl shadow-2xl overflow-hidden p-6 text-center space-y-4 border-4 border-red-500 alarm-pulse">
+            <div class="w-16 h-16 mx-auto rounded-full bg-red-100 text-red-600 flex items-center justify-center">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+            </div>
+            <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-extrabold uppercase tracking-wider">
+                    Peringatan Pelanggaran <span id="modal-warn-count">1</span> / 3
+                </span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-2">Terdeteksi Keluar Layar!</h3>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                    Anda terdeteksi meninggalkan halaman ujian atau berpindah tab/aplikasi. Jika mencapai <strong>3 kali pelanggaran</strong>, ujian akan langsung dihentikan dengan status <strong>Diskualifikasi (Curang)</strong>.
+                </p>
+            </div>
+            <button type="button" id="btn-ack-warning"
+                class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-lg transition">
+                Saya Mengerti & Kembali ke Ujian
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TOAST NOTIFIKASI RINGAN (PENGGANTI ALERT)                 -->
+    <!-- ========================================================= -->
+    <div id="toast-box" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 max-w-[90vw]">
+        <span id="toast-text"></span>
+    </div>
+
+    <script>
+        /**
+         * =========================================================================
+         * KONFIGURASI UTAMA & INTEGRASI GOOGLE SHEETS (APPS SCRIPT WEBHOOK)
+         * =========================================================================
+         * Ganti URL di bawah ini dengan URL Web App Google Apps Script Anda.
+         *
+         * Contoh kode singkat Google Apps Script (doPost):
+         * function doPost(e) {
+         *   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+         *   var data = JSON.parse(e.postData.contents);
+         *   sheet.appendRow([
+         *     data.waktu, data.nama, data.kelas, data.skor,
+         *     data.status, data.jumlahTerjawab, data.detailJawaban
+         *   ]);
+         *   return ContentService.createTextOutput(JSON.stringify({result: "success"}))
+         *     .setMimeType(ContentService.MimeType.JSON);
+         * }
+         */
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbym3rTLD5sTzOhaVT_mrdu5X7_qN1WP95URlliNutlkfvtsawPsZtai5gMOYlrKMKDObg/exec";
+        const EXAM_TOKEN = "12345";
+        const EXAM_DURATION_SECONDS = 90 * 60; // 90 Menit
+        const MAX_WARNINGS = 3;
+        const ANTI_CHEAT_DEBOUNCE_MS = 2000; // Mencegah hitungan ganda (blur + visibilitychange)
+
+        /**
+         * =========================================================================
+         * BANK SOAL & KUNCI JAWABAN (SESUAI FILE YANG DILAMPIRKAN)
+         * =========================================================================
+         */
+        const QUESTIONS = [
+            { q: "Ilmu pengetahuan alam (IPA) merupakan ilmu yang mempelajari tentang ....", opts: ["Kehidupan manusia saja", "Gejala alam dan segala sesuatu yang terjadi di alam", "Sejarah perkembangan manusia", "Kegiatan ekonomi masyarakat"], ans: "B" },
+            { q: "Orang yang melakukan kegiatan penelitian dan menemukan pengetahuan baru disebut ....", opts: ["Seniman", "Ilmuwan", "Pedagang", "Sejarawan"], ans: "B" },
+            { q: "Langkah pertama yang dilakukan dalam metode ilmiah adalah ....", opts: ["Menarik kesimpulan", "Melakukan eksperimen", "Melakukan pengamatan", "Menyusun laporan"], ans: "C" },
+            { q: "Alat laboratorium yang digunakan untuk mengukur volume zat cair adalah ....", opts: ["Neraca", "Gelas ukur", "Termometer", "Mikroskop"], ans: "B" },
+            { q: "Ketika melakukan percobaan di laboratorium, seorang siswa harus ....", opts: ["Bercanda dengan teman", "Mencicipi bahan kimia", "Mengikuti aturan keselamatan kerja", "Menggunakan alat sesuka hati"], ans: "C" },
+            { q: "Alat yang digunakan untuk mengamati benda berukuran sangat kecil adalah ....", opts: ["Teleskop", "Mikroskop", "Termometer", "Barometer"], ans: "B" },
+            { q: "Variabel yang sengaja diubah dalam suatu percobaan disebut variabel ....", opts: ["Terikat", "Bebas", "Kontrol", "Pengganggu"], ans: "B" },
+            { q: "Tujuan melakukan eksperimen dalam metode ilmiah adalah ....", opts: ["Membuktikan atau menguji hipotesis", "Menghabiskan waktu", "Mengubah hasil pengamatan", "Menghindari pengumpulan data"], ans: "A" },
+            { q: "Segala sesuatu yang memiliki massa dan menempati ruang disebut ....", opts: ["Energi", "Gaya", "Materi", "Suhu"], ans: "C" },
+            { q: "Berikut ini yang termasuk zat padat adalah ....", opts: ["Udara", "Air", "Batu", "Uap air"], ans: "C" },
+            { q: "Zat cair memiliki sifat ....", opts: ["Bentuk dan volume selalu tetap", "Bentuk berubah mengikuti wadah, volumenya tetap", "Bentuk dan volume selalu berubah", "Tidak memiliki massa"], ans: "B" },
+            { q: "Perubahan wujud dari padat menjadi cair disebut ....", opts: ["Membeku", "Menguap", "Mencair", "Mengembun"], ans: "C" },
+            { q: "Peristiwa air yang dimasukkan ke dalam freezer kemudian menjadi es disebut ....", opts: ["Menguap", "Membeku", "Menyublim", "Mengembun"], ans: "B" },
+            { q: "Perubahan wujud dari gas menjadi cair disebut ....", opts: ["Mengembun", "Mencair", "Menyublim", "Membeku"], ans: "A" },
+            { q: "Berikut ini yang merupakan contoh perubahan fisika adalah ....", opts: ["Kayu dibakar", "Besi berkarat", "Kertas dibakar", "Es mencair"], ans: "D" },
+            { q: "Perubahan kimia ditandai dengan ....", opts: ["Tidak terbentuk zat baru", "Hanya terjadi perubahan bentuk", "Terbentuk zat baru dengan sifat berbeda", "Hanya terjadi perubahan ukuran"], ans: "C" },
+            { q: "Campuran air dan gula termasuk campuran ....", opts: ["Homogen", "Heterogen", "Unsur", "Senyawa murni"], ans: "A" },
+            { q: "Campuran pasir dan air dapat dipisahkan dengan metode ....", opts: ["Distilasi", "Filtrasi", "Sublimasi", "Kristalisasi"], ans: "B" },
+            { q: "Zat tunggal yang tidak dapat diuraikan lagi menjadi zat yang lebih sederhana melalui reaksi kimia biasa disebut ....", opts: ["Campuran", "Larutan", "Unsur", "Senyawa"], ans: "C" },
+            { q: "Contoh perubahan kimia dalam kehidupan sehari-hari adalah ....", opts: ["Air membeku", "Gula larut dalam air", "Lilin meleleh", "Besi berkarat"], ans: "D" },
+            { q: "Besaran yang menyatakan tingkat panas atau dinginnya suatu benda disebut ....", opts: ["Kalor", "Suhu", "Energi", "Massa"], ans: "B" },
+            { q: "Alat yang digunakan untuk mengukur suhu adalah ....", opts: ["Neraca", "Stopwatch", "Termometer", "Gelas ukur"], ans: "C" },
+            { q: "Satuan suhu dalam Sistem Internasional (SI) adalah ....", opts: ["Celsius", "Fahrenheit", "Kelvin", "Reamur"], ans: "C" },
+            { q: "Suhu tubuh manusia normal pada umumnya sekitar ....", opts: ["25°C", "30°C", "37°C", "45°C"], ans: "C" },
+            { q: "Energi panas yang berpindah dari benda bersuhu tinggi ke benda bersuhu rendah disebut ....", opts: ["Gaya", "Kalor", "Massa", "Tekanan"], ans: "B" },
+            { q: "Perpindahan kalor melalui zat perantara tanpa disertai perpindahan partikel zat disebut ....", opts: ["Konveksi", "Radiasi", "Konduksi", "Evaporasi"], ans: "C" },
+            { q: "Peristiwa perpindahan kalor melalui aliran zat disebut ....", opts: ["Konduksi", "Konveksi", "Radiasi", "Refleksi"], ans: "B" },
+            { q: "Panas matahari sampai ke bumi melalui proses ....", opts: ["Konduksi", "Konveksi", "Radiasi", "Evaporasi"], ans: "C" },
+            { q: "Benda yang umumnya akan memuai jika dipanaskan adalah ....", opts: ["Besi", "Batu", "Kaca", "Semua jawaban benar"], ans: "D" },
+            { q: "Pemasangan sambungan pada rel kereta api diberi celah dengan tujuan ....", opts: ["Menghemat bahan", "Memperindah rel", "Memberikan ruang saat rel memuai", "Mengurangi berat rel"], ans: "C" },
+            { q: "Ketika sendok logam dimasukkan ke dalam air panas, ujung sendok yang dipegang lama-kelamaan terasa panas. Peristiwa ini merupakan contoh ....", opts: ["Konveksi", "Radiasi", "Konduksi", "Penguapan"], ans: "C" },
+            { q: "Air yang dipanaskan di dalam panci akan bergerak naik dan air yang lebih dingin bergerak turun. Peristiwa ini disebut ....", opts: ["Konduksi", "Konveksi", "Radiasi", "Pemuaian"], ans: "B" },
+            { q: "Pakaian basah yang dijemur di bawah sinar matahari menjadi kering karena terjadi ....", opts: ["Pembekuan", "Penguapan", "Pengembunan", "Penyubliman"], ans: "B" },
+            { q: "Kapur barus yang diletakkan di dalam lemari lama-kelamaan mengecil. Peristiwa tersebut disebut ....", opts: ["Mencair", "Membeku", "Menyublim", "Mengembun"], ans: "C" },
+            { q: "Ketika air mendidih, muncul gelembung-gelembung yang bergerak ke permukaan. Hal tersebut menunjukkan adanya proses ....", opts: ["Penguapan", "Pembekuan", "Pengembunan", "Penyubliman"], ans: "A" },
+            { q: "Berikut ini bahan yang termasuk konduktor panas yang baik adalah ....", opts: ["Kayu", "Plastik", "Karet", "Aluminium"], ans: "D" },
+            { q: "Bahan yang cocok digunakan sebagai pegangan panci agar tidak mudah panas adalah ....", opts: ["Besi", "Aluminium", "Kayu", "Tembaga"], ans: "C" },
+            { q: "Seorang siswa mengamati bahwa es batu lebih cepat mencair ketika diletakkan di bawah sinar matahari. Kesimpulan yang tepat adalah ....", opts: ["Es menyerap kalor dari lingkungan", "Es menghasilkan kalor sendiri", "Es mengalami pembekuan", "Es tidak mengalami perubahan suhu"], ans: "A" },
+            { q: "Perubahan wujud dari gas menjadi padat secara langsung disebut ....", opts: ["Mencair", "Mengkristal", "Menguap", "Mengembun"], ans: "B" },
+            { q: "Ketika dua benda memiliki suhu berbeda dan saling bersentuhan, kalor akan berpindah dari ....", opts: ["Benda bersuhu rendah ke tinggi", "Benda bersuhu tinggi ke rendah", "Benda bermassa kecil ke besar", "Benda bermassa besar ke kecil"], ans: "B" }
+        ];
+
+        const OPTION_LABELS = ["A", "B", "C", "D"];
+
+        /**
+         * =========================================================================
+         * STATE APLIKASI
+         * =========================================================================
+         */
+        const state = {
+            nama: "",
+            kelas: "",
+            currentIndex: 0,
+            answers: new Array(QUESTIONS.length).fill(null),
+            timeLeft: EXAM_DURATION_SECONDS,
+            timerInterval: null,
+            mediaStream: null,
+            examActive: false,
+            examFinished: false,
+            warnings: 0,
+            isAway: false,
+            lastViolationTime: 0,
+            lastPayload: null
+        };
+
+        // Referensi Elemen DOM
+        const screens = {
+            login: document.getElementById("screen-login"),
+            prep: document.getElementById("screen-prep"),
+            exam: document.getElementById("screen-exam"),
+            result: document.getElementById("screen-result")
+        };
+
+        /**
+         * =========================================================================
+         * UTILITAS UI (TOAST & PERPINDAHAN LAYAR)
+         * =========================================================================
+         */
+        let toastTimeout = null;
+        function showToast(message) {
+            const box = document.getElementById("toast-box");
+            document.getElementById("toast-text").textContent = message;
+            box.classList.remove("hidden");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => box.classList.add("hidden"), 2500);
+        }
+
+        function switchScreen(target) {
+            Object.values(screens).forEach(el => el.classList.add("hidden"));
+            screens[target].classList.remove("hidden");
+            window.scrollTo(0, 0);
+        }
+
+        document.getElementById("login-total-soal").textContent = QUESTIONS.length;
+
+        /**
+         * =========================================================================
+         * WEB AUDIO API - GENERATOR ALARM SIRINE (TANPA MP3 EKSTERNAL)
+         * =========================================================================
+         */
+        const SirenAlarm = {
+            ctx: null,
+            osc: null,
+            gain: null,
+            interval: null,
+            isPlaying: false,
+
+            init() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!this.ctx && AudioCtx) {
+                        this.ctx = new AudioCtx();
+                    }
+                    if (this.ctx && this.ctx.state === "suspended") {
+                        this.ctx.resume();
+                    }
+                } catch (err) {
+                    console.warn("Web Audio API tidak didukung:", err);
+                }
+            },
+
+            start() {
+                if (this.isPlaying) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+
+                    this.osc = this.ctx.createOscillator();
+                    this.gain = this.ctx.createGain();
+                    this.osc.type = "sawtooth";
+                    this.osc.frequency.setValueAtTime(650, this.ctx.currentTime);
+                    this.gain.gain.setValueAtTime(0.28, this.ctx.currentTime);
+
+                    this.osc.connect(this.gain);
+                    this.gain.connect(this.ctx.destination);
+                    this.osc.start();
+                    this.isPlaying = true;
+
+                    // Efek naik-turun sirine
+                    let high = true;
+                    this.interval = setInterval(() => {
+                        if (!this.ctx || !this.osc) return;
+                        const now = this.ctx.currentTime;
+                        this.osc.frequency.linearRampToValueAtTime(high ? 1150 : 620, now + 0.35);
+                        high = !high;
+                    }, 380);
+                } catch (err) {
+                    console.warn("Gagal memutar sirine:", err);
+                }
+            },
+
+            stop() {
+                if (!this.isPlaying) return;
+                try {
+                    clearInterval(this.interval);
+                    this.interval = null;
+                    if (this.osc) {
+                        this.osc.stop();
+                        this.osc.disconnect();
+                        this.osc = null;
+                    }
+                    if (this.gain) {
+                        this.gain.disconnect();
+                        this.gain = null;
+                    }
+                } catch (err) {
+                    console.warn("Gagal menghentikan sirine:", err);
+                }
+                this.isPlaying = false;
+            }
+        };
+
+        /**
+         * =========================================================================
+         * 1. LOGIKA HALAMAN LOGIN
+         * =========================================================================
+         */
+        document.getElementById("login-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const nama = document.getElementById("input-nama").value.trim();
+            const kelas = document.getElementById("input-kelas").value;
+            const token = document.getElementById("input-token").value.trim();
+            const errBox = document.getElementById("login-error");
+            const errText = document.getElementById("login-error-text");
+
+            if (!nama) {
+                errText.textContent = "Nama Lengkap wajib diisi.";
+                errBox.classList.remove("hidden");
+                return;
+            }
+            if (!kelas) {
+                errText.textContent = "Silakan pilih Kelas terlebih dahulu.";
+                errBox.classList.remove("hidden");
+                return;
+            }
+            if (token !== EXAM_TOKEN) {
+                errText.textContent = "Token ujian salah! Hubungi pengawas untuk mendapatkan token.";
+                errBox.classList.remove("hidden");
+                return;
+            }
+
+            errBox.classList.add("hidden");
+            state.nama = nama;
+            state.kelas = kelas;
+
+            document.getElementById("prep-student-info").textContent = `${nama} (${kelas})`;
+            switchScreen("prep");
+            requestDevicePermissions();
+        });
+
+        /**
+         * =========================================================================
+         * 2. LOGIKA HALAMAN PERSIAPAN (KAMERA & MIKROFON + FULLSCREEN)
+         * =========================================================================
+         */
+        async function requestDevicePermissions() {
+            const videoEl = document.getElementById("prep-video");
+            const placeholder = document.getElementById("prep-cam-placeholder");
+            const badge = document.getElementById("prep-cam-badge");
+            const errBox = document.getElementById("prep-error-box");
+            const errMsg = document.getElementById("prep-error-msg");
+            const startBtn = document.getElementById("btn-start-exam");
+
+            errBox.classList.add("hidden");
+            startBtn.disabled = true;
+
+            // Hentikan stream lama jika ada
+            stopMediaStream();
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                errMsg.textContent = "Browser Anda tidak mendukung akses Kamera/Mikrofon atau halaman tidak dibuka melalui HTTPS/localhost.";
+                errBox.classList.remove("hidden");
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+                    audio: true
+                });
+
+                state.mediaStream = stream;
+                videoEl.srcObject = stream;
+                videoEl.classList.remove("hidden");
+                placeholder.classList.add("hidden");
+                badge.classList.remove("hidden");
+                startBtn.disabled = false;
+            } catch (err) {
+                console.error("Izin kamera/mikrofon ditolak:", err);
+                videoEl.classList.add("hidden");
+                placeholder.classList.remove("hidden");
+                badge.classList.add("hidden");
+                errMsg.textContent = "Akses Kamera dan Mikrofon wajib diizinkan. Silakan izinkan pada pengaturan browser Anda lalu klik 'Coba Minta Izin Lagi'.";
+                errBox.classList.remove("hidden");
+                startBtn.disabled = true;
+            }
+        }
+
+        function stopMediaStream() {
+            if (state.mediaStream) {
+                state.mediaStream.getTracks().forEach(track => track.stop());
+                state.mediaStream = null;
+            }
+        }
+
+        document.getElementById("btn-retry-media").addEventListener("click", requestDevicePermissions);
+        document.getElementById("btn-back-login").addEventListener("click", () => {
+            stopMediaStream();
+            switchScreen("login");
+        });
+
+        async function enterFullscreenSafe() {
+            try {
+                const el = document.documentElement;
+                if (el.requestFullscreen) {
+                    await el.requestFullscreen();
+                } else if (el.webkitRequestFullscreen) {
+                    await el.webkitRequestFullscreen();
+                } else if (el.msRequestFullscreen) {
+                    await el.msRequestFullscreen();
+                }
+            } catch (err) {
+                // Tangani promise rejection dengan aman tanpa memblokir jalannya ujian
+                console.warn("Mode Fullscreen gagal/ditolak oleh browser:", err);
+            }
+        }
+
+        function exitFullscreenSafe() {
+            try {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                }
+            } catch (err) {
+                console.warn("Gagal keluar fullscreen:", err);
+            }
+        }
+
+        document.getElementById("btn-start-exam").addEventListener("click", async () => {
+            if (!state.mediaStream) {
+                showToast("Kamera dan mikrofon harus aktif terlebih dahulu!");
+                return;
+            }
+
+            // Inisialisasi Web Audio API pada user gesture agar sirine tidak diblokir browser
+            SirenAlarm.init();
+
+            // Paksa masuk Fullscreen
+            await enterFullscreenSafe();
+
+            // Hubungkan kamera ke Floating Camera di halaman ujian
+            const examVideo = document.getElementById("exam-video");
+            examVideo.srcObject = state.mediaStream;
+
+            document.getElementById("exam-header-student").textContent = `${state.nama} • Kelas ${state.kelas}`;
+            state.examActive = true;
+            state.examFinished = false;
+            state.warnings = 0;
+            state.isAway = false;
+            state.lastViolationTime = Date.now(); // Beri jeda singkat saat transisi fullscreen
+
+            switchScreen("exam");
+            renderQuestion();
+            updateStatsUI();
+            startTimer();
+            initFloatingCameraDrag();
+        });
+
+        /**
+         * =========================================================================
+         * 3. FITUR ANTI-CURANG (STRICT + DEBOUNCE)
+         * =========================================================================
+         */
+        // Blokir Klik Kanan
+        document.addEventListener("contextmenu", (e) => {
+            if (state.examActive) {
+                e.preventDefault();
+                showToast("Klik kanan dinonaktifkan selama ujian!");
+            }
+        });
+
+        // Blokir Copy, Cut, Paste
+        ["copy", "cut", "paste"].forEach(evt => {
+            document.addEventListener(evt, (e) => {
+                if (state.examActive) {
+                    e.preventDefault();
+                    showToast("Fitur salin/tempel diblokir selama ujian!");
+                }
+            });
+        });
+
+        // Blokir Shortcut Keyboard (F12, Ctrl+C, Ctrl+V, Ctrl+U, Ctrl+Shift+I, dll)
+        document.addEventListener("keydown", (e) => {
+            if (!state.examActive) return;
+
+            const key = e.key.toLowerCase();
+            const isCtrlOrMeta = e.ctrlKey || e.metaKey;
+
+            if (
+                e.key === "F12" ||
+                e.key === "PrintScreen" ||
+                (isCtrlOrMeta && ["c", "v", "x", "u", "s", "p", "a"].includes(key)) ||
+                (isCtrlOrMeta && e.shiftKey && ["i", "j", "c"].includes(key))
+            ) {
+                e.preventDefault();
+                showToast("Shortcut keyboard diblokir selama ujian!");
+            }
+        });
+
+        // Deteksi Pindah Tab / Keluar Layar dengan Debounce (Cegah Hitungan Ganda)
+        function handleLeaveScreen() {
+            if (!state.examActive || state.examFinished) return;
+
+            const now = Date.now();
+            // Jika sudah tercatat sedang di luar layar atau masih dalam jeda debounce, abaikan
+            if (state.isAway || (now - state.lastViolationTime < ANTI_CHEAT_DEBOUNCE_MS)) {
+                return;
+            }
+
+            state.isAway = true;
+            state.lastViolationTime = now;
+            state.warnings += 1;
+
+            updateStatsUI();
+
+            // Jika mencapai batas maksimal 3 kali -> Diskualifikasi Otomatis
+            if (state.warnings >= MAX_WARNINGS) {
+                SirenAlarm.stop();
+                submitExam("Diskualifikasi (Curang)");
+                return;
+            }
+
+            // Bunyikan alarm sirine selama siswa di luar halaman
+            SirenAlarm.start();
+
+            // Siapkan modal peringatan saat siswa kembali
+            document.getElementById("modal-warn-count").textContent = state.warnings;
+            document.getElementById("modal-warning").classList.remove("hidden");
+        }
+
+        function handleReturnScreen() {
+            if (!state.examActive || state.examFinished) return;
+            // Matikan alarm sirine saat siswa kembali ke halaman ujian
+            if (state.isAway) {
+                SirenAlarm.stop();
+                state.isAway = false;
+            }
+        }
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                handleLeaveScreen();
+            } else {
+                handleReturnScreen();
+            }
+        });
+
+        window.addEventListener("blur", () => {
+            handleLeaveScreen();
+        });
+
+        window.addEventListener("focus", () => {
+            handleReturnScreen();
+        });
+
+        document.getElementById("btn-ack-warning").addEventListener("click", () => {
+            SirenAlarm.stop();
+            state.isAway = false;
+            document.getElementById("modal-warning").classList.add("hidden");
+            enterFullscreenSafe();
+        });
+
+        /**
+         * =========================================================================
+         * 4. HALAMAN UJIAN: RENDER SOAL, TIMER, DAFTAR SOAL & FLOATING CAMERA
+         * =========================================================================
+         */
+        function startTimer() {
+            clearInterval(state.timerInterval);
+            updateTimerDisplay();
+
+            state.timerInterval = setInterval(() => {
+                if (!state.examActive || state.examFinished) {
+                    clearInterval(state.timerInterval);
+                    return;
+                }
+                state.timeLeft -= 1;
+                updateTimerDisplay();
+
+                if (state.timeLeft <= 0) {
+                    clearInterval(state.timerInterval);
+                    submitExam("Waktu Habis");
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const hrs = Math.floor(state.timeLeft / 3600);
+            const mins = Math.floor((state.timeLeft % 3600) / 60);
+            const secs = state.timeLeft % 60;
+            const formatted = [hrs, mins, secs].map(v => String(v).padStart(2, "0")).join(":");
+            document.getElementById("timer-display").textContent = formatted;
+
+            const badge = document.getElementById("timer-badge");
+            if (state.timeLeft <= 300) {
+                badge.classList.remove("bg-slate-900");
+                badge.classList.add("bg-red-600", "animate-pulse");
+            }
+        }
+
+        function renderQuestion() {
+            const idx = state.currentIndex;
+            const item = QUESTIONS[idx];
+            const selectedAns = state.answers[idx];
+
+            document.getElementById("q-number-badge").textContent = idx + 1;
+            document.getElementById("q-text").textContent = item.q;
+
+            const statusBadge = document.getElementById("q-status-badge");
+            if (selectedAns) {
+                statusBadge.textContent = `Terjawab (${selectedAns})`;
+                statusBadge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700";
+            } else {
+                statusBadge.textContent = "Belum dijawab";
+                statusBadge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500";
+            }
+
+            // Render Pilihan A, B, C, D
+            const optionsContainer = document.getElementById("q-options");
+            optionsContainer.innerHTML = "";
+
+            item.opts.forEach((optText, i) => {
+                const label = OPTION_LABELS[i];
+                const isSelected = selectedAns === label;
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3.5 active:scale-[0.995] ${
+                    isSelected
+                        ? "border-blue-600 bg-blue-50/80 shadow-sm"
+                        : "border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50"
+                }`;
+
+                btn.innerHTML = `
+                    <span class="shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg font-extrabold text-xs sm:text-sm flex items-center justify-center transition ${
+                        isSelected ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-700"
+                    }">${label}</span>
+                    <span class="text-sm sm:text-base font-medium leading-snug pt-0.5 ${
+                        isSelected ? "text-blue-950 font-semibold" : "text-slate-700"
+                    }">${optText}</span>
+                `;
+
+                btn.addEventListener("click", () => {
+                    state.answers[idx] = label;
+                    renderQuestion();
+                    updateStatsUI();
+                });
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // Atur tombol navigasi Sebelumnya / Selanjutnya
+            document.getElementById("btn-prev").disabled = idx === 0;
+            document.getElementById("btn-next").disabled = idx === QUESTIONS.length - 1;
+
+            // Scroll konten soal kembali ke atas
+            document.getElementById("exam-scroll-area").scrollTop = 0;
+        }
+
+        function updateStatsUI() {
+            const answeredCount = state.answers.filter(a => a !== null).length;
+            const unansweredCount = QUESTIONS.length - answeredCount;
+            const warningsLeft = Math.max(0, MAX_WARNINGS - state.warnings);
+
+            document.getElementById("stat-answered").textContent = answeredCount;
+            document.getElementById("stat-unanswered").textContent = unansweredCount;
+            document.getElementById("stat-warnings-left").textContent = warningsLeft;
+
+            const warnEl = document.getElementById("warning-indicator");
+            if (warningsLeft <= 1) {
+                warnEl.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-100 text-red-700 font-bold";
+            } else {
+                warnEl.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-800";
+            }
+        }
+
+        // Navigasi Tombol Bawah
+        document.getElementById("btn-prev").addEventListener("click", () => {
+            if (state.currentIndex > 0) {
+                state.currentIndex -= 1;
+                renderQuestion();
+            }
+        });
+
+        document.getElementById("btn-next").addEventListener("click", () => {
+            if (state.currentIndex < QUESTIONS.length - 1) {
+                state.currentIndex += 1;
+                renderQuestion();
+            }
+        });
+
+        // Modal Daftar Soal (Putih: belum, Biru: aktif, Hijau: sudah dijawab)
+        function renderQuestionListModal() {
+            const grid = document.getElementById("qlist-grid");
+            grid.innerHTML = "";
+
+            QUESTIONS.forEach((_, idx) => {
+                const isActive = idx === state.currentIndex;
+                const isAnswered = state.answers[idx] !== null;
+
+                let colorClass = "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"; // Putih (belum)
+                if (isActive) {
+                    colorClass = "bg-blue-600 text-white border-blue-600 ring-2 ring-blue-300"; // Biru (aktif)
+                } else if (isAnswered) {
+                    colorClass = "bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600"; // Hijau (dijawab)
+                }
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `h-11 rounded-xl border font-bold text-sm transition flex items-center justify-center ${colorClass}`;
+                btn.textContent = idx + 1;
+                btn.addEventListener("click", () => {
+                    state.currentIndex = idx;
+                    renderQuestion();
+                    document.getElementById("modal-qlist").classList.add("hidden");
+                });
+                grid.appendChild(btn);
+            });
+        }
+
+        document.getElementById("btn-open-qlist").addEventListener("click", () => {
+            renderQuestionListModal();
+            document.getElementById("modal-qlist").classList.remove("hidden");
+        });
+
+        document.getElementById("btn-close-qlist").addEventListener("click", () => {
+            document.getElementById("modal-qlist").classList.add("hidden");
+        });
+
+        document.getElementById("modal-qlist").addEventListener("click", (e) => {
+            if (e.target.id === "modal-qlist") {
+                e.target.classList.add("hidden");
+            }
+        });
+
+        /**
+         * =========================================================================
+         * FLOATING CAMERA DRAG & DROP (MOUSE & TOUCH DENGAN BATASAN LAYAR)
+         * =========================================================================
+         */
+        let dragInitialized = false;
+        function initFloatingCameraDrag() {
+            if (dragInitialized) return;
+            dragInitialized = true;
+
+            const cam = document.getElementById("floating-cam-wrapper");
+            let isDragging = false;
+            let offsetX = 0;
+            let offsetY = 0;
+
+            function clampPosition(left, top) {
+                const margin = 8;
+                const maxLeft = window.innerWidth - cam.offsetWidth - margin;
+                const maxTop = window.innerHeight - cam.offsetHeight - 72; // Jaga agar tidak menutupi footer
+                const minTop = 64; // Jaga agar tidak menutupi header
+                return {
+                    x: Math.min(Math.max(margin, left), Math.max(margin, maxLeft)),
+                    y: Math.min(Math.max(minTop, top), Math.max(minTop, maxTop))
+                };
+            }
+
+            function startDrag(clientX, clientY) {
+                isDragging = true;
+                const rect = cam.getBoundingClientRect();
+                // Ubah ke koordinat top/left agar bebas digeser
+                cam.style.right = "auto";
+                cam.style.bottom = "auto";
+                cam.style.left = rect.left + "px";
+                cam.style.top = rect.top + "px";
+                offsetX = clientX - rect.left;
+                offsetY = clientY - rect.top;
+            }
+
+            function moveDrag(clientX, clientY) {
+                if (!isDragging) return;
+                const pos = clampPosition(clientX - offsetX, clientY - offsetY);
+                cam.style.left = pos.x + "px";
+                cam.style.top = pos.y + "px";
+            }
+
+            function endDrag() {
+                isDragging = false;
+            }
+
+            // Event Mouse
+            cam.addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                startDrag(e.clientX, e.clientY);
+            });
+            window.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY));
+            window.addEventListener("mouseup", endDrag);
+
+            // Event Sentuh (HP / Tablet)
+            cam.addEventListener("touchstart", (e) => {
+                if (e.touches.length === 1) {
+                    const t = e.touches[0];
+                    startDrag(t.clientX, t.clientY);
+                }
+            }, { passive: true });
+
+            window.addEventListener("touchmove", (e) => {
+                if (!isDragging) return;
+                e.preventDefault();
+                const t = e.touches[0];
+                moveDrag(t.clientX, t.clientY);
+            }, { passive: false });
+
+            window.addEventListener("touchend", endDrag);
+
+            // Pastikan tetap di dalam layar saat orientasi HP berubah
+            window.addEventListener("resize", () => {
+                if (cam.style.left && cam.style.top) {
+                    const pos = clampPosition(parseFloat(cam.style.left), parseFloat(cam.style.top));
+                    cam.style.left = pos.x + "px";
+                    cam.style.top = pos.y + "px";
+                }
+            });
+        }
+
+        /**
+         * =========================================================================
+         * 5. PENGUMPULAN UJIAN & PENGIRIMAN DATA KE GOOGLE SHEETS
+         * =========================================================================
+         */
+        document.getElementById("btn-finish-trigger").addEventListener("click", () => {
+            const answered = state.answers.filter(a => a !== null).length;
+            const unanswered = QUESTIONS.length - answered;
+            document.getElementById("confirm-answered").textContent = answered;
+            document.getElementById("confirm-unanswered").textContent = unanswered;
+            document.getElementById("modal-confirm").classList.remove("hidden");
+        });
+
+        document.getElementById("btn-cancel-finish").addEventListener("click", () => {
+            document.getElementById("modal-confirm").classList.add("hidden");
+        });
+
+        document.getElementById("btn-confirm-finish").addEventListener("click", () => {
+            document.getElementById("modal-confirm").classList.add("hidden");
+            submitExam("Selesai");
+        });
+
+        function submitExam(status) {
+            if (state.examFinished) return;
+            state.examFinished = true;
+            state.examActive = false;
+
+            clearInterval(state.timerInterval);
+            SirenAlarm.stop();
+            stopMediaStream();
+            exitFullscreenSafe();
+
+            // Tutup semua modal jika masih terbuka
+            document.getElementById("modal-qlist").classList.add("hidden");
+            document.getElementById("modal-confirm").classList.add("hidden");
+            document.getElementById("modal-warning").classList.add("hidden");
+
+            // Hitung Skor Maksimal 100
+            let correctCount = 0;
+            let answeredCount = 0;
+            const detailArray = [];
+
+            QUESTIONS.forEach((item, i) => {
+                const ans = state.answers[i];
+                if (ans !== null) answeredCount++;
+                if (ans === item.ans) correctCount++;
+                detailArray.push(`${i + 1}:${ans || "-"}`);
+            });
+
+            const score = Math.round((correctCount / QUESTIONS.length) * 100 * 100) / 100;
+            const timestamp = new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" });
+
+            // Tampilkan Halaman Hasil
+            const headerBg = document.getElementById("result-header-bg");
+            const titleEl = document.getElementById("result-title");
+
+            if (status === "Diskualifikasi (Curang)") {
+                headerBg.className = "px-6 py-7 text-center text-white bg-red-600";
+                titleEl.textContent = "Ujian Dihentikan!";
+            } else if (status === "Waktu Habis") {
+                headerBg.className = "px-6 py-7 text-center text-white bg-amber-600";
+                titleEl.textContent = "Waktu Ujian Habis!";
+            } else {
+                headerBg.className = "px-6 py-7 text-center text-white bg-emerald-600";
+                titleEl.textContent = "Ujian Selesai!";
+            }
+
+            document.getElementById("result-status-text").textContent = `Status: ${status}`;
+            document.getElementById("result-score").textContent = score;
+            document.getElementById("res-nama").textContent = state.nama;
+            document.getElementById("res-kelas").textContent = state.kelas;
+            document.getElementById("res-answered").textContent = `${answeredCount} / ${QUESTIONS.length}`;
+            document.getElementById("res-correct").textContent = `${correctCount} / ${QUESTIONS.length}`;
+            document.getElementById("res-warnings").textContent = `${state.warnings}x`;
+
+            switchScreen("result");
+
+            // Siapkan Payload untuk Google Sheets
+            state.lastPayload = {
+                waktu: timestamp,
+                nama: state.nama,
+                kelas: state.kelas,
+                skor: score,
+                status: status,
+                jumlahTerjawab: `${answeredCount}/${QUESTIONS.length}`,
+                detailJawaban: detailArray.join(", ")
+            };
+
+            sendToGoogleSheets(state.lastPayload);
+        }
+
+        async function sendToGoogleSheets(payload) {
+            const box = document.getElementById("sync-status-box");
+            const spinner = document.getElementById("sync-spinner");
+            const text = document.getElementById("sync-status-text");
+            const retryBtn = document.getElementById("btn-retry-sync");
+
+            box.className = "p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-sm font-semibold flex items-center justify-center gap-2.5";
+            spinner.classList.remove("hidden");
+            retryBtn.classList.add("hidden");
+            text.textContent = "Mengirim data...";
+
+            // Jika URL masih dummy placeholder, simulasikan pengiriman agar alur UI tetap terlihat jelas
+            if (GOOGLE_SCRIPT_URL.includes("GANTI_DENGAN_URL_APPS_SCRIPT_ANDA")) {
+                setTimeout(() => {
+                    spinner.classList.add("hidden");
+                    box.className = "p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold flex items-center justify-center gap-2";
+                    text.textContent = "Data berhasil terkirim (Mode Demo - Ganti GOOGLE_SCRIPT_URL)";
+                    console.log("Payload siap dikirim ke Google Sheets:", payload);
+                }, 1200);
+                return;
+            }
+
+            try {
+                // Gunakan mode: 'no-cors' agar kompatibel langsung dengan Google Apps Script Web App
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+
+                spinner.classList.add("hidden");
+                box.className = "p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold flex items-center justify-center gap-2";
+                text.textContent = "Data berhasil terkirim";
+            } catch (err) {
+                console.error("Gagal mengirim data ke Google Sheets:", err);
+                spinner.classList.add("hidden");
+                box.className = "p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-semibold flex items-center justify-center gap-2";
+                text.textContent = "Gagal mengirim data. Periksa koneksi internet Anda.";
+                retryBtn.classList.remove("hidden");
+            }
+        }
+
+        document.getElementById("btn-retry-sync").addEventListener("click", () => {
+            if (state.lastPayload) {
+                sendToGoogleSheets(state.lastPayload);
+            }
+        });
+    </script>
+</body>
+</html>
